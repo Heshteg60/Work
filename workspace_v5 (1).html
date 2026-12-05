@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рабочее пространство</title>
+<style>
+  :root {
+    --bg: #161822;
+    --surface: #202331;
+    --surface-2: #282c3e;
+    --line: rgba(255, 255, 255, 0.11);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --ink: #f5f6fa;
+    --ink-2: #a8aec4;
+    --ink-3: #767d96;
+
+    --g-indigo: linear-gradient(90deg, #1b28c7 0%, #5b5be6 100%);
+    --g-coral: linear-gradient(90deg, #ef534f 0%, #e84b8a 100%);
+    --g-peach: linear-gradient(90deg, #f3c64f 0%, #e598c9 100%);
+    --g-amber: linear-gradient(90deg, #eb7d32 0%, #f0b63a 100%);
+    --g-sky: linear-gradient(90deg, #4f78e8 0%, #8e9ef7 100%);
+    --g-berry: linear-gradient(90deg, #8b305c 0%, #c84b68 100%);
+
+    --used-bg: rgba(232, 75, 138, 0.12);
+    --used-line: rgba(232, 75, 138, 0.45);
+    --used-ink: #b99aa8;
+
+    --next-line: #5ce69b;
+    --next-glow: rgba(92, 230, 155, 0.16);
+  }
+
+  /* Палитры с картинки */
+  body[data-palette="img-coral-indigo"] {
+    --bg: #171925;
+    --surface: #212536;
+    --surface-2: #2a2f45;
+    --g-indigo: linear-gradient(90deg, #1d2bd1 0%, #635cf0 100%);
+    --g-coral: linear-gradient(90deg, #f0544f 0%, #ea4c89 100%);
+    --g-peach: linear-gradient(90deg, #f5c956 0%, #e89ccc 100%);
+    --g-amber: linear-gradient(90deg, #ec7f34 0%, #f1b83d 100%);
+    --g-sky: linear-gradient(90deg, #527ce9 0%, #92a2f8 100%);
+    --g-berry: linear-gradient(90deg, #8f3260 0%, #cc4d6b 100%);
+  }
+
+  body[data-palette="img-peach-lavender"] {
+    --bg: #1a1826;
+    --surface: #242134;
+    --surface-2: #2e2a42;
+    --g-indigo: linear-gradient(90deg, #564be8 0%, #9f95f5 100%);
+    --g-coral: linear-gradient(90deg, #e84b8a 0%, #f3a8f8 100%);
+    --g-peach: linear-gradient(90deg, #f3c64f 0%, #e598c9 100%);
+    --g-amber: linear-gradient(90deg, #e598c9 0%, #f3c64f 100%);
+    --g-sky: linear-gradient(90deg, #9f95f5 0%, #b4c2fa 100%);
+    --g-berry: linear-gradient(90deg, #7c2d64 0%, #c65386 100%);
+  }
+
+  body[data-palette="img-sunset-berry"] {
+    --bg: #1c1620;
+    --surface: #261e2c;
+    --surface-2: #312639;
+    --g-indigo: linear-gradient(90deg, #3a2b8c 0%, #8b305c 100%);
+    --g-coral: linear-gradient(90deg, #ef534f 0%, #c84b68 100%);
+    --g-peach: linear-gradient(90deg, #eb7d32 0%, #e598c9 100%);
+    --g-amber: linear-gradient(90deg, #eb7d32 0%, #f0b63a 100%);
+    --g-sky: linear-gradient(90deg, #6459d6 0%, #d878f0 100%);
+    --g-berry: linear-gradient(90deg, #8b305c 0%, #b93654 100%);
+  }
+
+  body[data-palette="img-mint-sky"] {
+    --bg: #161d24;
+    --surface: #1f2933;
+    --surface-2: #283542;
+    --g-indigo: linear-gradient(90deg, #2b58c7 0%, #6b8ef2 100%);
+    --g-coral: linear-gradient(90deg, #e56b6f 0%, #e88d9c 100%);
+    --g-peach: linear-gradient(90deg, #c7e2d8 0%, #f2e3a8 100%);
+    --g-amber: linear-gradient(90deg, #d8c88a 0%, #b4c2fa 100%);
+    --g-sky: linear-gradient(90deg, #79b4b7 0%, #9f95f5 100%);
+    --g-berry: linear-gradient(90deg, #5b4c7a 0%, #9c5274 100%);
+  }
+
+  /* Тёмные палитры */
+  body[data-palette="dark-obsidian"] {
+    --bg: #0e1015;
+    --surface: #161922;
+    --surface-2: #1f2430;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --g-indigo: linear-gradient(90deg, #24347d 0%, #3b4fb8 100%);
+    --g-coral: linear-gradient(90deg, #8f2d3c 0%, #b53756 100%);
+    --g-peach: linear-gradient(90deg, #2d385c 0%, #445385 100%);
+    --g-amber: linear-gradient(90deg, #7a4b1e 0%, #a36726 100%);
+    --g-sky: linear-gradient(90deg, #252b3d 0%, #38415c 100%);
+    --g-berry: linear-gradient(90deg, #5e1f3b 0%, #852b4f 100%);
+  }
+
+  body[data-palette="dark-graphite"] {
+    --bg: #121214;
+    --surface: #1b1b1f;
+    --surface-2: #25252b;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --g-indigo: linear-gradient(90deg, #2c2d36 0%, #454754 100%);
+    --g-coral: linear-gradient(90deg, #6e2b36 0%, #943647 100%);
+    --g-peach: linear-gradient(90deg, #32343d 0%, #4c4f5e 100%);
+    --g-amber: linear-gradient(90deg, #6b4c26 0%, #8f6732 100%);
+    --g-sky: linear-gradient(90deg, #262830 0%, #3a3d4a 100%);
+    --g-berry: linear-gradient(90deg, #4f2232 0%, #732f46 100%);
+  }
+
+  body[data-palette="dark-midnight-violet"] {
+    --bg: #110f1a;
+    --surface: #1a1726;
+    --surface-2: #242034;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.19);
+    --g-indigo: linear-gradient(90deg, #342370 0%, #5639a8 100%);
+    --g-coral: linear-gradient(90deg, #7d2952 0%, #a83468 100%);
+    --g-peach: linear-gradient(90deg, #2c2647 0%, #453c70 100%);
+    --g-amber: linear-gradient(90deg, #6e3d28 0%, #995535 100%);
+    --g-sky: linear-gradient(90deg, #27223d 0%, #3e3661 100%);
+    --g-berry: linear-gradient(90deg, #591c3e 0%, #7d2556 100%);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", Arial, sans-serif;
+    letter-spacing: -0.012em;
+    line-height: 1.45;
+    min-height: 100vh;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 16px 76px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 0;
+    margin-bottom: 14px;
+    background: transparent;
+  }
+
+  .burger-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4.5px;
+    flex-shrink: 0;
+  }
+
+  .burger-btn span {
+    display: block;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 7, 12, 0.68);
+    backdrop-filter: blur(6px);
+    z-index: 120;
+  }
+
+  .drawer-backdrop.open {
+    display: block;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(350px, 90vw);
+    background: var(--surface);
+    border-right: 1px solid var(--line-strong);
+    padding: 20px 18px 36px;
+    z-index: 130;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    overflow-y: auto;
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .drawer-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .close-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .drawer-group {
+    margin-bottom: 18px;
+  }
+
+  .drawer-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+
+  .palette-divider {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin: 10px 0 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .palette-divider:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 2px;
+  }
+
+  .palette-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .palette-btn.active {
+    border-color: var(--next-line);
+    box-shadow: inset 0 0 0 1px var(--next-line);
+    font-weight: 600;
+  }
+
+  .swatch-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .mode-btn {
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+
+  .mode-btn.active {
+    background: var(--g-indigo);
+    border-color: transparent;
+    color: #ffffff;
+  }
+
+  .ref-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-2);
+    word-break: break-all;
+    margin-bottom: 8px;
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 11px 12px;
+  }
+
+  .stat-num {
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .stat-cap {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+
+  .section {
+    display: none;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  .sub-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sub-tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+
+  .sub-tab.active {
+    background: var(--g-sky);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .clip-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .clip-banner.show {
+    display: flex;
+  }
+
+  .clip-banner span:last-child {
+    color: var(--ink);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .actions-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+
+  .btn-grad-peach {
+    flex: 1;
+    background: var(--g-peach);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn-grad-coral {
+    background: var(--g-coral);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .btn-grad-indigo {
+    flex: 1;
+    background: var(--g-indigo);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .search {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+
+  .search:focus {
+    border-color: var(--line-strong);
+  }
+
+  .row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 78px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .row-card.is-used {
+    background: var(--used-bg);
+    border-color: var(--used-line);
+    opacity: 0.78;
+  }
+
+  .row-card.is-next {
+    border-color: var(--next-line);
+    box-shadow: 0 0 0 1px var(--next-line), inset 0 0 18px var(--next-glow);
+  }
+
+  .row-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .row-meta {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+    margin-bottom: 3px;
+  }
+
+  .row-card.is-next .row-meta {
+    color: var(--next-line);
+    font-weight: 600;
+  }
+
+  .row-card.is-used .row-meta {
+    color: #e87a9e;
+  }
+
+  .row-title {
+    font-size: 14px;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .row-card.is-used .row-title {
+    color: var(--used-ink);
+  }
+
+  .row-sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .action-slot {
+    flex-shrink: 0;
+    width: 112px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+  }
+
+  .row-card.is-used .action-slot {
+    background: var(--g-berry);
+    border-color: transparent;
+    color: #ffffff;
+  }
+
+  .row-card.is-next .action-slot {
+    border-color: var(--next-line);
+    color: var(--next-line);
+  }
+
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .box-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .box-h {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .box-tag {
+    font-size: 11px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .box-sub {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin: 0 0 12px;
+  }
+
+  .flow-btn {
+    width: 100%;
+    min-height: 60px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: none;
+    color: #ffffff;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .flow-btn.st-1 { background: var(--g-indigo); }
+  .flow-btn.st-2 { background: var(--g-amber); }
+  .flow-btn.st-3 { background: var(--g-coral); }
+  .flow-btn.st-4 { background: var(--g-sky); }
+
+  .flow-title { font-size: 14px; font-weight: 600; }
+  .flow-note { font-size: 12px; opacity: 0.92; margin-top: 2px; }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .flow-step {
+    padding: 7px 8px;
+    border-radius: 9px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 11px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .flow-step.cur {
+    border-color: var(--line-strong);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .flow-step.ok {
+    border-color: var(--next-line);
+    color: var(--next-line);
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .q-chip {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+
+  .q-chip:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .field-lbl {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+
+  .inp, .txt {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+
+  .inp:focus, .txt:focus {
+    border-color: var(--line-strong);
+  }
+
+  .txt {
+    min-height: 94px;
+    resize: vertical;
+  }
+
+  .btn-pair {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-pair .btn {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(64px);
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 999px;
+    transition: transform 0.16s ease;
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty-msg {
+    text-align: center;
+    color: var(--ink-3);
+    font-size: 13px;
+    padding: 32px 0;
+    display: none;
+  }
+
+  .top-mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .top-mode-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .top-mode-btn.active {
+    background: var(--g-indigo);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+</style>
+</head>
+<body data-palette="img-coral-indigo">
+<div class="wrap">
+  <header class="topbar">
+    <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню и настройки">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-title">Настройки</div>
+      <button type="button" class="close-btn" id="closeDrawerBtn">Закрыть</button>
+    </div>
+
+    <div class="drawer-group">
+      <div class="drawer-label">Раздел</div>
+      <button type="button" class="mode-btn active" id="drawerCommentsBtn">Комментарии и блогеры</button>
+      <button type="button" class="mode-btn" id="drawerVideoBtn">Видео и описание</button>
+    </div>
+
+    <div class="drawer-group">
+      <div class="drawer-label">Цветовая палитра</div>
+
+      <div class="palette-divider">Палитры с картинки</div>
+      <button type="button" class="palette-btn active" data-palette="img-coral-indigo">
+        <span>Коралл и индиго</span>
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:#ef534f;"></span>
+          <span class="swatch-dot" style="background:#4f78e8;"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-btn" data-palette="img-peach-lavender">
+        <span>Персик и лаванда</span>
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:#f3c64f;"></span>
+          <span class="swatch-dot" style="background:#9f95f5;"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-btn" data-palette="img-sunset-berry">
+        <span>Закат и ягода</span>
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:#eb7d32;"></span>
+          <span class="swatch-dot" style="background:#8b305c;"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-btn" data-palette="img-mint-sky">
+        <span>Мята и небо</span>
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:#c7e2d8;"></span>
+          <span class="swatch-dot" style="background:#b4c2fa;"></span>
+        </span>
+      </button>
+
+      <div class="palette-divider">Тёмные палитры</div>
+      <button type="button" class="palette-btn" data-palette="dark-obsidian">
+        <span>Тёмный обсидиан</span>
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:#0e1015;"></span>
+          <span class="swatch-dot" style="background:#3b4fb8;"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-btn" data-palette="dark-graphite">
+        <span>Тёмный графит</span>
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:#121214;"></span>
+          <span class="swatch-dot" style="background:#454754;"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-btn" data-palette="dark-midnight-violet">
+        <span>Тёмный фиолет</span>
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:#110f1a;"></span>
+          <span class="swatch-dot" style="background:#5639a8;"></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="drawer-group">
+      <div class="drawer-label">Ссылка для описания</div>
+      <div class="ref-box">t.me/smuzzyaibot?start=ref_8E6MF6HE</div>
+      <button type="button" class="btn" id="copyRefDrawerBtn" style="width:100%;">Скопировать ссылку</button>
+    </div>
+
+    <div class="drawer-group">
+      <div class="drawer-label">Сброс</div>
+      <button type="button" class="btn btn-grad-coral" id="drawerResetAllBtn" style="width:100%;">Сбросить все отметки</button>
+    </div>
+  </aside>
+
+  <div class="top-mode-bar">
+    <button type="button" class="top-mode-btn active" id="topCommentsBtn">Комментарии и блогеры</button>
+    <button type="button" class="top-mode-btn" id="topVideoBtn">Видео и описание</button>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-card">
+      <div class="stat-num" id="statCommProgress">0 / 60</div>
+      <div class="stat-cap">Комментарии</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statBlogProgress">0 / 63</div>
+      <div class="stat-cap">Блогеры</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statNextTarget">#1</div>
+      <div class="stat-cap">Следующий</div>
+    </div>
+  </div>
+
+  <section id="secComments" class="section active">
+    <div class="sub-nav">
+      <button type="button" class="sub-tab active" id="subCommentsBtn">Комментарии</button>
+      <button type="button" class="sub-tab" id="subBloggersBtn">Блогеры</button>
+    </div>
+
+    <div class="clip-banner" id="clipBanner">
+      <span>В буфере:</span>
+      <span id="clipText"></span>
+    </div>
+
+    <div id="paneComments">
+      <div class="actions-row">
+        <button type="button" class="btn btn-grad-peach" id="regenCommentsBtn">Обновить комментарии</button>
+        <button type="button" class="btn btn-grad-coral" id="resetCommentsBtn">Сбросить цвет</button>
+      </div>
+      <input type="text" class="search" id="searchComments" placeholder="Поиск по комментариям">
+      <div id="commentsList"></div>
+      <div id="commentsEmpty" class="empty-msg">Совпадений нет</div>
+    </div>
+
+    <div id="paneBloggers" style="display:none;">
+      <div class="actions-row">
+        <button type="button" class="btn btn-grad-coral" id="resetBloggersBtn" style="flex:1;">Сбросить цвет блогеров</button>
+      </div>
+      <input type="text" class="search" id="searchBloggers" placeholder="Поиск блогера по имени или ссылке">
+      <div id="bloggersList"></div>
+      <div id="bloggersEmpty" class="empty-msg">Блогер не найден</div>
+    </div>
+  </section>
+
+  <section id="secVideo" class="section">
+    <div class="card-box">
+      <div class="box-top">
+        <h2 class="box-h">Цепочка загрузки ролика</h2>
+        <div class="box-tag" id="stepCounter">Шаг 1 / 3</div>
+      </div>
+      <p class="box-sub">
+        Нажми на кнопку — откроется нужный сервис и кнопка перейдёт на следующий шаг.
+      </p>
+
+      <button type="button" class="flow-btn st-1" id="flowBtn">
+        <div>
+          <div class="flow-title" id="flowTitle">Instagram</div>
+          <div class="flow-note" id="flowNote">Возьми ссылку на видео, затем нажми для перехода к @SaveAsBot</div>
+        </div>
+        <div style="font-size:16px;">↗</div>
+      </button>
+
+      <div class="flow-steps">
+        <div class="flow-step cur" data-st="1" id="fStep1">1. Instagram</div>
+        <div class="flow-step" data-st="2" id="fStep2">2. @SaveAsBot</div>
+        <div class="flow-step" data-st="3" id="fStep3">3. Уникализатор</div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="box-top">
+        <h2 class="box-h">Конструктор описания</h2>
+        <div class="box-tag">ref_8E6MF6HE</div>
+      </div>
+      <p class="box-sub">
+        Опиши видео и собери текст. Ссылка добавится в конец автоматически.
+      </p>
+
+      <div class="quick-chips">
+        <button type="button" class="q-chip" data-add="резкая смена образа в кадре">+ смена образа</button>
+        <button type="button" class="q-chip" data-add="необычный визуальный эффект с ИИ">+ эффект с ИИ</button>
+        <button type="button" class="q-chip" data-add="динамичный переход между сценами">+ переход сцен</button>
+        <button type="button" class="q-chip" data-add="атмосферный кадр для Reels">+ вайб для Reels</button>
+        <button type="button" class="q-chip" data-add="детализация лица и света с ИИ">+ свет и детали</button>
+        <button type="button" class="q-chip" data-add="неожиданный поворот в конце ролика">+ поворот в конце</button>
+      </div>
+
+      <label class="field-lbl" for="sceneInput">Что происходит на видео</label>
+      <input type="text" class="inp" id="sceneInput" placeholder="Опиши коротко сцену из ролика">
+
+      <div class="btn-pair" style="margin-bottom:12px;">
+        <button type="button" class="btn" id="neutralCaptionBtn">Нейтральное</button>
+        <button type="button" class="btn btn-grad-indigo" id="storyCaptionBtn">Собрать описание</button>
+        <button type="button" class="btn" id="clearSceneBtn">Очистить</button>
+      </div>
+
+      <label class="field-lbl" for="captionOutput">Текст для публикации</label>
+      <textarea class="txt" id="captionOutput"></textarea>
+
+      <div class="btn-pair">
+        <button type="button" class="btn btn-grad-peach" id="copyCaptionBtn">Скопировать описание</button>
+        <button type="button" class="btn" id="copyRefOnlyBtn">Только ссылка</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Готово</div>
+
+<script>
+(function() {
+  const REF_LINK = "t.me/smuzzyaibot?start=ref_8E6MF6HE";
+  const bloggers = [{"num": 1, "name": "Валя Карнавал", "url": "https://instagram.com/karna.val"}, {"num": 2, "name": "Энже Каюмова", "url": "https://instagram.com/ange_kayumova"}, {"num": 3, "name": "Юлия Гаврилина", "url": "https://instagram.com/julia.gavrilina"}, {"num": 4, "name": "Дина Саева", "url": "https://instagram.com/senoritasaeva"}, {"num": 5, "name": "Аня Покров", "url": "https://instagram.com/pokrov90"}, {"num": 6, "name": "Диана Астер", "url": "https://instagram.com/di.barbie"}, {"num": 7, "name": "Катя Адушкина", "url": "https://instagram.com/katusha_adushkina"}, {"num": 8, "name": "Карина Кросс", "url": "https://instagram.com/karinakross"}, {"num": 9, "name": "Адель Вейгель", "url": "https://instagram.com/adelveigel"}, {"num": 10, "name": "Ева Миллер", "url": "https://instagram.com/miller.ev"}, {"num": 11, "name": "Мари Сенн", "url": "https://instagram.com/marysenn"}, {"num": 12, "name": "Милана Некрасова", "url": "https://instagram.com/milana_nekrasova_"}, {"num": 13, "name": "Аня Ищук", "url": "https://instagram.com/anyaischuk"}, {"num": 14, "name": "Вероника Золотова", "url": "https://instagram.com/zolotova._"}, {"num": 15, "name": "Эльдар Джарахов", "url": "https://instagram.com/dlgreez"}, {"num": 16, "name": "Артур Бабич", "url": "https://instagram.com/ba.bitch_"}, {"num": 17, "name": "Даня Милохин", "url": "https://instagram.com/danya_milokhin"}, {"num": 18, "name": "Егор Шип", "url": "https://instagram.com/egorkaship"}, {"num": 19, "name": "Елена Шейдлина", "url": "https://instagram.com/sheidlina"}, {"num": 20, "name": "Платон Горохов", "url": "https://instagram.com/platonnn_"}, {"num": 21, "name": "Настя Ивлеева", "url": "https://instagram.com/_agentgirl_"}, {"num": 22, "name": "Ида Галич", "url": "https://instagram.com/galichida"}, {"num": 23, "name": "Михаил Литвин", "url": "https://instagram.com/mikhail_litvin"}, {"num": 24, "name": "Субо", "url": "https://instagram.com/subo_m"}, {"num": 25, "name": "Асхаб Тамаев", "url": "https://instagram.com/tamaaev"}, {"num": 26, "name": "Гусейн Гасанов", "url": "https://instagram.com/gusein.gasanov"}, {"num": 27, "name": "Дава", "url": "https://instagram.com/dava_m"}, {"num": 28, "name": "Влад Бумага", "url": "https://instagram.com/a4omg"}, {"num": 29, "name": "Юлия Годунова", "url": "https://instagram.com/juliagodunova"}, {"num": 30, "name": "Илья Exile", "url": "https://instagram.com/exile_music"}, {"num": 31, "name": "Дима Масленников", "url": "https://instagram.com/dima_maslen"}, {"num": 32, "name": "Дима Гордей", "url": "https://instagram.com/dimagordey"}, {"num": 33, "name": "Саша Спилберг", "url": "https://instagram.com/sashaspilberg"}, {"num": 34, "name": "Марьяна Ро", "url": "https://instagram.com/maryanaro"}, {"num": 35, "name": "Ксения Хоффман", "url": "https://instagram.com/kseniahoffman"}, {"num": 36, "name": "Надин Серовски", "url": "https://instagram.com/nadin_serovski"}, {"num": 37, "name": "Оксана Самойлова", "url": "https://instagram.com/samoylovaoxana"}, {"num": 38, "name": "Ирина Пинчук", "url": "https://instagram.com/pinchuk_official"}, {"num": 39, "name": "Димас Блог", "url": "https://instagram.com/dimasblog"}, {"num": 40, "name": "Алина Гималтдинова", "url": "https://instagram.com/missrissovsky"}, {"num": 41, "name": "Максим Лутчак", "url": "https://instagram.com/lutchak1"}, {"num": 42, "name": "Виталий Заболотнев", "url": "https://instagram.com/zabolotnev"}, {"num": 43, "name": "Бустер", "url": "https://instagram.com/busterzy"}, {"num": 44, "name": "Артём Карокозян", "url": "https://instagram.com/artem_karokoz"}, {"num": 45, "name": "Темирлан Советов", "url": "https://instagram.com/timartow"}, {"num": 46, "name": "Мурад Рагимов", "url": "https://instagram.com/muragi"}, {"num": 47, "name": "Александр Бударин", "url": "https://instagram.com/alexand.budarin"}, {"num": 48, "name": "Анна Немченко", "url": "https://instagram.com/nemchenkoactress"}, {"num": 49, "name": "Олеся Иванченко", "url": "https://instagram.com/losenok95"}, {"num": 50, "name": "Екатерина Варнава", "url": "https://instagram.com/kativarnava"}, {"num": 51, "name": "Гарик Харламов", "url": "https://instagram.com/garikkharlamov"}, {"num": 52, "name": "Михаил Галустян", "url": "https://instagram.com/m_galustyan"}, {"num": 53, "name": "Павел Воля", "url": "https://instagram.com/pavelvolyaofficial"}, {"num": 54, "name": "Александр Ревва", "url": "https://instagram.com/arthurpirozhkov"}, {"num": 55, "name": "Хиза", "url": "https://instagram.com/khiza_13"}, {"num": 56, "name": "Ирина Горбачёва", "url": "https://instagram.com/irina_gorbacheva"}, {"num": 57, "name": "Андрей Гайдулян", "url": "https://instagram.com/gaydulyan"}, {"num": 58, "name": "Настасья Самбурская", "url": "https://instagram.com/samburskaya"}, {"num": 59, "name": "Наталья Краснова", "url": "https://instagram.com/krasnovanatasha"}, {"num": 60, "name": "Азамат Мусагалиев", "url": "https://instagram.com/azabraza1984"}, {"num": 61, "name": "Егор Крид", "url": "https://instagram.com/egorkreed"}, {"num": 62, "name": "Клава Кока", "url": "https://instagram.com/klavacoca"}, {"num": 63, "name": "Миа Бойка", "url": "https://instagram.com/miaboyka"}];
+
+  const starters = [
+    "Честно, завис на этом кадре",
+    "Очень живой момент получился",
+    "Пересмотрел пару раз подряд",
+    "Неожиданно хорошо зашло",
+    "Прям в тему попало",
+    "Смотрится легко и по-настоящему",
+    "Сразу зацепило с первых секунд",
+    "Кадр держит до самого конца",
+    "Реально цепляет взгляд",
+    "Свежо смотрится в ленте",
+    "Забрал бы такой приём себе",
+    "Очень точный момент поймали"
+  ];
+
+  const middles = [
+    "Сам недавно пробовал похожее через ИИ в Mixday",
+    "У меня в профиле лежит похожий вариант из Mixday",
+    "Я недавно крутил похожую штуку в Mixday",
+    "Тоже тестил похожий эффект через ИИ в Mixday",
+    "У себя в профиле оставил похожий пример из Mixday",
+    "Собирал похожую историю с ИИ в Mixday",
+    "Взял похожую идею и прогнал через Mixday",
+    "У меня в актуальном есть близкий пример из Mixday"
+  ];
+
+  const tails = [
+    "ссылка у меня в профиле",
+    "всё оставил в шапке профиля",
+    "ссылка на Mixday в описании профиля",
+    "загляни в профиль, там есть ссылка",
+    "посмотреть можно у меня в профиле",
+    "подробности и ссылка в профиле"
+  ];
+
+  const directPhrases = [
+    "Ахах, момент что надо. Сам похожий эффект собирал в Mixday, ссылка в профиле",
+    "Прям хочется на своём фото проверить. Мой пример с ИИ у меня в профиле",
+    "Вайб хороший. Похожую штуку делал через Mixday, глянь в описании профиля",
+    "Очень в тему кадр. Свой вариант с ИИ оставил в профиле, ссылка на Mixday там же",
+    "Не смог пролистать мимо, реально живой кадр. Ссылка на Mixday в профиле",
+    "Сделал бы так же для теста. Похожий ролик с ИИ уже лежит в профиле"
+  ];
+
+  function makeComments(count, excludeSet) {
+    const res = [];
+    const seen = new Set(excludeSet || []);
+    let guard = 0;
+
+    while (res.length < count && guard < 2500) {
+      guard++;
+      let line = "";
+      const mode = res.length % 4;
+      if (mode === 0) {
+        line = directPhrases[Math.floor(Math.random() * directPhrases.length)];
+      } else if (mode === 1) {
+        const s = starters[Math.floor(Math.random() * starters.length)];
+        const m = middles[Math.floor(Math.random() * middles.length)];
+        const t = tails[Math.floor(Math.random() * tails.length)];
+        line = s + " — " + m.charAt(0).toLowerCase() + m.slice(1) + ", " + t;
+      } else if (mode === 2) {
+        const m = middles[Math.floor(Math.random() * middles.length)];
+        const s = starters[Math.floor(Math.random() * starters.length)];
+        const t = tails[Math.floor(Math.random() * tails.length)];
+        line = m + ". " + s + ", поэтому " + t;
+      } else {
+        const m = middles[Math.floor(Math.random() * middles.length)];
+        const t = tails[Math.floor(Math.random() * tails.length)];
+        line = m + " — " + t;
+      }
+
+      if (!seen.has(line)) {
+        seen.add(line);
+        res.push(line);
+      }
+    }
+    return res;
+  }
+
+  function appendRefLink(text) {
+    const clean = (text || "").trim();
+    if (!clean) return REF_LINK;
+    if (clean.indexOf(REF_LINK) !== -1) return clean;
+    return clean + "\n\n" + REF_LINK;
+  }
+
+  function buildNeutralCaption() {
+    const variants = [
+      "Ещё один тест с ИИ в ленте, смотрится свежо и небанально. Как собрал — показал в профиле",
+      "Проверил приём через ИИ на новом материале. Если захочешь повторить — подробности в профиле",
+      "Свежий вариант с ИИ в ленту. Весь разбор и шаблон лежат в шапке профиля",
+      "Короткий эксперимент с ИИ: выглядит живо и необычно. Больше примеров у меня в профиле"
+    ];
+    return appendRefLink(variants[Math.floor(Math.random() * variants.length)]);
+  }
+
+  function buildStoryCaption(rawScene) {
+    const cleaned = (rawScene || "").trim().replace(/[.!…]+$/g, "");
+    if (!cleaned) return buildNeutralCaption();
+    const lower = cleaned.charAt(0).toLowerCase() + cleaned.slice(1);
+    const templates = [
+      "В кадре — " + lower + ". Сделал похожее через ИИ в Mixday, чтобы посмотреть, как работает в динамике",
+      "Когда " + lower + ", картинка сразу меняется. Повторил приём с ИИ, детали оставил в профиле",
+      "Идея ролика простая: " + lower + ". Собрал свой вариант через ИИ, глянуть можно в профиле",
+      "Зацепило, как " + lower + ". Решил собрать похожий эффект через ИИ, подробности в шапке профиля"
+    ];
+    return appendRefLink(templates[Math.floor(Math.random() * templates.length)]);
+  }
+
+  const ST = {
+    palette: "mixday_v5_palette",
+    comments: "mixday_v5_comments",
+    usedComments: "mixday_v5_used_comments",
+    usedBloggers: "mixday_v5_used_bloggers",
+    lastComment: "mixday_v5_last_comment",
+    lastBlogger: "mixday_v5_last_blogger",
+    step: "mixday_v5_step",
+    scene: "mixday_v5_scene",
+    caption: "mixday_v5_caption"
+  };
+
+  let currentPalette = localStorage.getItem(ST.palette) || "img-coral-indigo";
+  document.body.setAttribute("data-palette", currentPalette);
+
+  let commentsData = JSON.parse(localStorage.getItem(ST.comments) || "null");
+  if (!Array.isArray(commentsData) || commentsData.length === 0) {
+    commentsData = makeComments(60, new Set());
+    localStorage.setItem(ST.comments, JSON.stringify(commentsData));
+  }
+
+  let usedComments = new Set(JSON.parse(localStorage.getItem(ST.usedComments) || "[]"));
+  let usedBloggers = new Set(JSON.parse(localStorage.getItem(ST.usedBloggers) || "[]"));
+  let lastCommentIdx = localStorage.getItem(ST.lastComment) !== null ? Number(localStorage.getItem(ST.lastComment)) : null;
+  let lastBloggerIdx = localStorage.getItem(ST.lastBlogger) !== null ? Number(localStorage.getItem(ST.lastBlogger)) : null;
+  let videoStep = Number(localStorage.getItem(ST.step) || "1");
+
+  let activeMain = "comments";
+  let activeSub = "comments";
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toastEl.classList.remove("show");
+    }, 1400);
+  }
+
+  function saveState() {
+    localStorage.setItem(ST.palette, currentPalette);
+    localStorage.setItem(ST.comments, JSON.stringify(commentsData));
+    localStorage.setItem(ST.usedComments, JSON.stringify(Array.from(usedComments)));
+    localStorage.setItem(ST.usedBloggers, JSON.stringify(Array.from(usedBloggers)));
+    if (lastCommentIdx !== null) localStorage.setItem(ST.lastComment, String(lastCommentIdx));
+    else localStorage.removeItem(ST.lastComment);
+    if (lastBloggerIdx !== null) localStorage.setItem(ST.lastBlogger, String(lastBloggerIdx));
+    else localStorage.removeItem(ST.lastBlogger);
+    localStorage.setItem(ST.step, String(videoStep));
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function() {});
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function getNextAfterLast(lastIdx, totalLen) {
+    if (lastIdx === null || totalLen === 0) return null;
+    const candidate = lastIdx + 1;
+    return candidate < totalLen ? candidate : 0;
+  }
+
+  const drawer = document.getElementById("drawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+  function openDrawer() {
+    drawer.classList.add("open");
+    drawerBackdrop.classList.add("open");
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    drawerBackdrop.classList.remove("open");
+  }
+
+  document.getElementById("burgerBtn").addEventListener("click", openDrawer);
+  document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+  drawerBackdrop.addEventListener("click", closeDrawer);
+
+  function syncPaletteButtons() {
+    document.querySelectorAll(".palette-btn").forEach(function(btn) {
+      if (btn.getAttribute("data-palette") === currentPalette) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+  }
+
+  document.querySelectorAll(".palette-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      currentPalette = btn.getAttribute("data-palette");
+      document.body.setAttribute("data-palette", currentPalette);
+      syncPaletteButtons();
+      saveState();
+      showToast("Палитра применена");
+    });
+  });
+
+  const secComments = document.getElementById("secComments");
+  const secVideo = document.getElementById("secVideo");
+  const drawerCommentsBtn = document.getElementById("drawerCommentsBtn");
+  const drawerVideoBtn = document.getElementById("drawerVideoBtn");
+  const topCommentsBtn = document.getElementById("topCommentsBtn");
+  const topVideoBtn = document.getElementById("topVideoBtn");
+
+  function setMainSection(sec) {
+    activeMain = sec;
+    if (sec === "comments") {
+      secComments.classList.add("active");
+      secVideo.classList.remove("active");
+      drawerCommentsBtn.classList.add("active");
+      drawerVideoBtn.classList.remove("active");
+      topCommentsBtn.classList.add("active");
+      topVideoBtn.classList.remove("active");
+      scrollToTarget();
+    } else {
+      secVideo.classList.add("active");
+      secComments.classList.remove("active");
+      drawerVideoBtn.classList.add("active");
+      drawerCommentsBtn.classList.remove("active");
+      topVideoBtn.classList.add("active");
+      topCommentsBtn.classList.remove("active");
+      window.scrollTo(0, 0);
+    }
+    closeDrawer();
+  }
+
+  drawerCommentsBtn.addEventListener("click", function() { setMainSection("comments"); });
+  drawerVideoBtn.addEventListener("click", function() { setMainSection("video"); });
+  topCommentsBtn.addEventListener("click", function() { setMainSection("comments"); });
+  topVideoBtn.addEventListener("click", function() { setMainSection("video"); });
+
+  document.getElementById("copyRefDrawerBtn").addEventListener("click", function() {
+    copyText(REF_LINK);
+    showToast("Ссылка скопирована");
+  });
+
+  document.getElementById("drawerResetAllBtn").addEventListener("click", function() {
+    usedComments.clear();
+    usedBloggers.clear();
+    lastCommentIdx = null;
+    lastBloggerIdx = null;
+    saveState();
+    renderAll();
+    closeDrawer();
+    showToast("Все отметки сброшены");
+  });
+
+  const subCommentsBtn = document.getElementById("subCommentsBtn");
+  const subBloggersBtn = document.getElementById("subBloggersBtn");
+  const paneComments = document.getElementById("paneComments");
+  const paneBloggers = document.getElementById("paneBloggers");
+  const clipBanner = document.getElementById("clipBanner");
+  const clipText = document.getElementById("clipText");
+
+  function setSubSection(sub) {
+    activeSub = sub;
+    if (sub === "comments") {
+      subCommentsBtn.classList.add("active");
+      subBloggersBtn.classList.remove("active");
+      paneComments.style.display = "block";
+      paneBloggers.style.display = "none";
+    } else {
+      subBloggersBtn.classList.add("active");
+      subCommentsBtn.classList.remove("active");
+      paneBloggers.style.display = "block";
+      paneComments.style.display = "none";
+    }
+    renderAll();
+    scrollToTarget();
+  }
+
+  function scrollToTarget() {
+    setTimeout(function() {
+      const idx = activeSub === "comments"
+        ? getNextAfterLast(lastCommentIdx, commentsData.length)
+        : getNextAfterLast(lastBloggerIdx, bloggers.length);
+
+      if (idx === null) {
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      const sel = activeSub === "comments"
+        ? '[data-cidx="' + idx + '"]'
+        : '[data-bidx="' + idx + '"]';
+      const el = document.querySelector(sel);
+      if (el) {
+        el.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    }, 20);
+  }
+
+  subCommentsBtn.addEventListener("click", function() { setSubSection("comments"); });
+  subBloggersBtn.addEventListener("click", function() { setSubSection("bloggers"); });
+
+  const commentsListEl = document.getElementById("commentsList");
+  const bloggersListEl = document.getElementById("bloggersList");
+  const commentsEmptyEl = document.getElementById("commentsEmpty");
+  const bloggersEmptyEl = document.getElementById("bloggersEmpty");
+  const searchCommentsEl = document.getElementById("searchComments");
+  const searchBloggersEl = document.getElementById("searchBloggers");
+
+  function onCommentClick(idx, text) {
+    copyText(text);
+    usedComments.add(idx);
+    lastCommentIdx = idx;
+    saveState();
+
+    clipText.textContent = text.length > 48 ? text.slice(0, 48) + "…" : text;
+    clipBanner.classList.add("show");
+
+    setSubSection("bloggers");
+    showToast("Скопировано");
+  }
+
+  function onBloggerClick(idx, blogger) {
+    usedBloggers.add(idx);
+    lastBloggerIdx = idx;
+    saveState();
+    clipBanner.classList.remove("show");
+
+    setSubSection("comments");
+    window.open(blogger.url, "_blank");
+  }
+
+  function updateStats() {
+    document.getElementById("statCommProgress").textContent = usedComments.size + " / " + commentsData.length;
+    document.getElementById("statBlogProgress").textContent = usedBloggers.size + " / " + bloggers.length;
+
+    const nextC = getNextAfterLast(lastCommentIdx, commentsData.length);
+    const nextB = getNextAfterLast(lastBloggerIdx, bloggers.length);
+
+    if (activeSub === "comments") {
+      document.getElementById("statNextTarget").textContent = nextC !== null ? "#" + (nextC + 1) : "#1";
+    } else {
+      document.getElementById("statNextTarget").textContent = nextB !== null ? "#" + bloggers[nextB].num : "#" + bloggers[0].num;
+    }
+  }
+
+  function renderAll() {
+    updateStats();
+
+    const nextCommentIdx = getNextAfterLast(lastCommentIdx, commentsData.length);
+    const nextBloggerIdx = getNextAfterLast(lastBloggerIdx, bloggers.length);
+
+    const qc = searchCommentsEl.value.trim().toLowerCase();
+    commentsListEl.innerHTML = "";
+    let cVis = 0;
+
+    commentsData.forEach(function(text, idx) {
+      if (qc && text.toLowerCase().indexOf(qc) === -1) return;
+      cVis++;
+
+      const isUsed = usedComments.has(idx);
+      const isNext = (nextCommentIdx !== null && idx === nextCommentIdx);
+
+      const card = document.createElement("div");
+      card.className = "row-card" + (isUsed ? " is-used" : "") + (isNext ? " is-next" : "");
+      card.setAttribute("data-cidx", String(idx));
+
+      const main = document.createElement("div");
+      main.className = "row-main";
+
+      const meta = document.createElement("div");
+      meta.className = "row-meta";
+      if (isNext) {
+        meta.textContent = "#" + (idx + 1) + " · СЛЕДУЮЩИЙ";
+      } else if (isUsed) {
+        meta.textContent = "#" + (idx + 1) + " · ИСПОЛЬЗОВАНО";
+      } else {
+        meta.textContent = "#" + (idx + 1);
+      }
+
+      const title = document.createElement("div");
+      title.className = "row-title";
+      title.textContent = text;
+
+      main.appendChild(meta);
+      main.appendChild(title);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "action-slot";
+      btn.textContent = isUsed ? "Скопировано" : "Копировать";
+
+      card.addEventListener("click", function() { onCommentClick(idx, text); });
+      card.appendChild(main);
+      card.appendChild(btn);
+      commentsListEl.appendChild(card);
+    });
+    commentsEmptyEl.style.display = cVis === 0 ? "block" : "none";
+
+    const qb = searchBloggersEl.value.trim().toLowerCase();
+    bloggersListEl.innerHTML = "";
+    let bVis = 0;
+
+    bloggers.forEach(function(b, idx) {
+      if (qb && b.name.toLowerCase().indexOf(qb) === -1 && b.url.toLowerCase().indexOf(qb) === -1) return;
+      bVis++;
+
+      const isUsed = usedBloggers.has(idx);
+      const isNext = (nextBloggerIdx !== null && idx === nextBloggerIdx);
+
+      const card = document.createElement("div");
+      card.className = "row-card" + (isUsed ? " is-used" : "") + (isNext ? " is-next" : "");
+      card.setAttribute("data-bidx", String(idx));
+
+      const main = document.createElement("div");
+      main.className = "row-main";
+
+      const meta = document.createElement("div");
+      meta.className = "row-meta";
+      if (isNext) {
+        meta.textContent = "#" + b.num + " · СЛЕДУЮЩИЙ";
+      } else if (isUsed) {
+        meta.textContent = "#" + b.num + " · ОТКРЫВАЛИ";
+      } else {
+        meta.textContent = "#" + b.num;
+      }
+
+      const title = document.createElement("div");
+      title.className = "row-title";
+      title.textContent = b.name;
+
+      const sub = document.createElement("div");
+      sub.className = "row-sub";
+      sub.textContent = b.url.replace("https://", "");
+
+      main.appendChild(meta);
+      main.appendChild(title);
+      main.appendChild(sub);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "action-slot";
+      btn.textContent = isUsed ? "Открыто" : "В Инсту";
+
+      card.addEventListener("click", function() { onBloggerClick(idx, b); });
+      card.appendChild(main);
+      card.appendChild(btn);
+      bloggersListEl.appendChild(card);
+    });
+    bloggersEmptyEl.style.display = bVis === 0 ? "block" : "none";
+  }
+
+  document.getElementById("regenCommentsBtn").addEventListener("click", function() {
+    const prev = new Set(commentsData);
+    commentsData = makeComments(60, prev);
+    usedComments.clear();
+    lastCommentIdx = null;
+    searchCommentsEl.value = "";
+    saveState();
+    renderAll();
+    window.scrollTo(0, 0);
+    showToast("Комментарии обновлены");
+  });
+
+  document.getElementById("resetCommentsBtn").addEventListener("click", function() {
+    usedComments.clear();
+    lastCommentIdx = null;
+    saveState();
+    renderAll();
+    showToast("Цвет сброшен");
+  });
+
+  document.getElementById("resetBloggersBtn").addEventListener("click", function() {
+    usedBloggers.clear();
+    lastBloggerIdx = null;
+    saveState();
+    renderAll();
+    showToast("Цвет блогеров сброшен");
+  });
+
+  searchCommentsEl.addEventListener("input", renderAll);
+  searchBloggersEl.addEventListener("input", renderAll);
+
+  const flowBtn = document.getElementById("flowBtn");
+  const flowTitle = document.getElementById("flowTitle");
+  const flowNote = document.getElementById("flowNote");
+  const stepCounter = document.getElementById("stepCounter");
+  const fSteps = [
+    document.getElementById("fStep1"),
+    document.getElementById("fStep2"),
+    document.getElementById("fStep3")
+  ];
+
+  function updateFlow() {
+    flowBtn.className = "flow-btn";
+    fSteps.forEach(function(st, i) {
+      const n = i + 1;
+      st.classList.remove("cur", "ok");
+      if (n < videoStep) st.classList.add("ok");
+      if (n === videoStep) st.classList.add("cur");
+    });
+
+    if (videoStep === 1) {
+      stepCounter.textContent = "Шаг 1 / 3";
+      flowBtn.classList.add("st-1");
+      flowTitle.textContent = "Instagram";
+      flowNote.textContent = "Возьми ссылку на видео, затем нажми для перехода к @SaveAsBot";
+    } else if (videoStep === 2) {
+      stepCounter.textContent = "Шаг 2 / 3";
+      flowBtn.classList.add("st-2");
+      flowTitle.textContent = "@SaveAsBot";
+      flowNote.textContent = "Отправь боту ссылку и скачай видео, затем нажми для уникализации";
+    } else if (videoStep === 3) {
+      stepCounter.textContent = "Шаг 3 / 3";
+      flowBtn.classList.add("st-3");
+      flowTitle.textContent = "@unikalizatorvideo_ai";
+      flowNote.textContent = "Загрузи видео на уникализацию, затем нажми для нового цикла";
+    } else {
+      stepCounter.textContent = "Готово";
+      flowBtn.classList.add("st-4");
+      flowTitle.textContent = "Следующий ролик · Instagram";
+      flowNote.textContent = "Вернуться на первый шаг и открыть Instagram";
+    }
+  }
+
+  flowBtn.addEventListener("click", function() {
+    if (videoStep === 1) {
+      window.open("https://www.instagram.com/", "_blank");
+      videoStep = 2;
+    } else if (videoStep === 2) {
+      window.open("https://t.me/SaveAsBot", "_blank");
+      videoStep = 3;
+    } else if (videoStep === 3) {
+      window.open("https://t.me/unikalizatorvideo_ai", "_blank");
+      videoStep = 4;
+    } else {
+      videoStep = 1;
+      showToast("Шаг 1: Instagram");
+    }
+    saveState();
+    updateFlow();
+  });
+
+  fSteps.forEach(function(st) {
+    st.addEventListener("click", function() {
+      videoStep = Number(st.getAttribute("data-st"));
+      saveState();
+      updateFlow();
+    });
+  });
+
+  const sceneInput = document.getElementById("sceneInput");
+  const captionOutput = document.getElementById("captionOutput");
+
+  if (localStorage.getItem(ST.scene)) {
+    sceneInput.value = localStorage.getItem(ST.scene);
+  }
+
+  const savedCaption = localStorage.getItem(ST.caption);
+  captionOutput.value = savedCaption ? appendRefLink(savedCaption) : buildNeutralCaption();
+
+  document.querySelectorAll(".q-chip").forEach(function(chip) {
+    chip.addEventListener("click", function() {
+      const addPart = chip.getAttribute("data-add") || "";
+      const cur = sceneInput.value.trim();
+      sceneInput.value = cur ? cur + ", " + addPart : addPart;
+      localStorage.setItem(ST.scene, sceneInput.value);
+      showToast("Добавлено в кадр");
+    });
+  });
+
+  sceneInput.addEventListener("input", function() {
+    localStorage.setItem(ST.scene, sceneInput.value);
+  });
+
+  captionOutput.addEventListener("input", function() {
+    localStorage.setItem(ST.caption, captionOutput.value);
+  });
+
+  document.getElementById("neutralCaptionBtn").addEventListener("click", function() {
+    const txt = buildNeutralCaption();
+    captionOutput.value = txt;
+    localStorage.setItem(ST.caption, txt);
+    showToast("Нейтральное описание готово");
+  });
+
+  document.getElementById("storyCaptionBtn").addEventListener("click", function() {
+    const txt = buildStoryCaption(sceneInput.value);
+    captionOutput.value = txt;
+    localStorage.setItem(ST.caption, txt);
+    showToast("Описание собрано");
+  });
+
+  document.getElementById("copyCaptionBtn").addEventListener("click", function() {
+    const finalText = appendRefLink(captionOutput.value);
+    captionOutput.value = finalText;
+    localStorage.setItem(ST.caption, finalText);
+    copyText(finalText);
+    showToast("Описание скопировано");
+  });
+
+  document.getElementById("copyRefOnlyBtn").addEventListener("click", function() {
+    copyText(REF_LINK);
+    showToast("Ссылка скопирована");
+  });
+
+  document.getElementById("clearSceneBtn").addEventListener("click", function() {
+    sceneInput.value = "";
+    localStorage.setItem(ST.scene, "");
+    const neutral = buildNeutralCaption();
+    captionOutput.value = neutral;
+    localStorage.setItem(ST.caption, neutral);
+    showToast("Поле очищено");
+  });
+
+  syncPaletteButtons();
+  renderAll();
+  updateFlow();
+})();
+</script>
+</body>
+</html>
